@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { formatCOP } from "@/lib/format";
+import type { MemberDian } from "@/lib/dian-calc";
 import {
   LIGHT_STYLES,
   LIMIT_FLOW,
@@ -35,35 +36,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { AlertTriangle, CheckCircle2, Landmark, Pencil } from "lucide-react";
-
-export interface MemberDian {
-  profile_id: string;
-  name: string;
-  role: string;
-  year: number;
-  elapsedMonths: number;
-  /** Valores totales (app + extras) por criterio */
-  ingresos: number;
-  tarjeta: number;
-  compras: number;
-  consignaciones: number;
-  patrimonio: number;
-  /** Lo que la familia registró a mano */
-  extras: {
-    patrimonio: number;
-    ingresos: number;
-    tarjeta: number;
-    compras: number;
-    consignaciones: number;
-  };
-  /** Lo que la app calculó solo */
-  autos: {
-    ingresos: number;
-    tarjeta: number;
-    compras: number;
-    consignaciones: number;
-  };
-}
 
 interface CriterionRow {
   key: string;
