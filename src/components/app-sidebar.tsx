@@ -12,6 +12,7 @@ import {
   CreditCard,
   Landmark,
   BarChart3,
+  Target,
 } from "lucide-react";
 import {
   Sidebar,
@@ -40,6 +41,7 @@ import type { Profile } from "@/lib/types";
 const items = [
   { title: "Panel", url: "/panel", icon: LayoutDashboard },
   { title: "Bolsas", url: "/panel/bolsas", icon: PiggyBank },
+  { title: "Metas", url: "/panel/metas", icon: Target },
   { title: "Tarjetas", url: "/panel/tarjetas", icon: CreditCard },
   { title: "Movimientos", url: "/panel/movimientos", icon: ListOrdered },
   { title: "Reportes", url: "/panel/reportes", icon: BarChart3 },

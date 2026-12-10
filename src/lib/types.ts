@@ -127,3 +127,26 @@ export interface DianData {
   extra_compras: number;
   extra_consignaciones: number;
 }
+
+export interface FamilyGoal {
+  id: string;
+  family_id: string;
+  created_by: string;
+  name: string;
+  target_amount: number;
+  deadline: string | null;
+  color: string;
+  created_at: string;
+}
+
+export interface GoalContribution {
+  id: string;
+  goal_id: string;
+  family_id: string;
+  created_by: string;
+  amount: number;
+  note: string;
+  contributed_at: string;
+  created_at: string;
+  profile?: Pick<Profile, "display_name"> | null;
+}

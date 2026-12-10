@@ -318,6 +318,60 @@ drop policy if exists "miembros borran dian" on public.dian_data;
 create policy "miembros borran dian" on public.dian_data
   for delete using (public.is_family_member(family_id));
 
+-- ---------- Metas de ahorro familiares (con aportes de cada miembro) ----------
+create table if not exists public.family_goals (
+  id uuid primary key default gen_random_uuid(),
+  family_id uuid not null references public.families (id) on delete cascade,
+  created_by uuid not null references public.profiles (id) on delete cascade,
+  name text not null,
+  target_amount numeric(14, 2) not null check (target_amount > 0),
+  deadline date,
+  color text not null default '#0ea5e9',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.goal_contributions (
+  id uuid primary key default gen_random_uuid(),
+  goal_id uuid not null references public.family_goals (id) on delete cascade,
+  family_id uuid not null references public.families (id) on delete cascade,
+  created_by uuid not null references public.profiles (id) on delete cascade,
+  amount numeric(14, 2) not null check (amount > 0),
+  note text not null default '',
+  contributed_at date not null default current_date,
+  created_at timestamptz not null default now()
+);
+
+alter table public.family_goals enable row level security;
+alter table public.goal_contributions enable row level security;
+
+drop policy if exists "miembros leen metas" on public.family_goals;
+create policy "miembros leen metas" on public.family_goals
+  for select using (public.is_family_member(family_id));
+
+drop policy if exists "miembros crean metas" on public.family_goals;
+create policy "miembros crean metas" on public.family_goals
+  for insert with check (public.is_family_member(family_id));
+
+drop policy if exists "miembros actualizan metas" on public.family_goals;
+create policy "miembros actualizan metas" on public.family_goals
+  for update using (public.is_family_member(family_id));
+
+drop policy if exists "miembros borran metas" on public.family_goals;
+create policy "miembros borran metas" on public.family_goals
+  for delete using (public.is_family_member(family_id));
+
+drop policy if exists "miembros leen aportes" on public.goal_contributions;
+create policy "miembros leen aportes" on public.goal_contributions
+  for select using (public.is_family_member(family_id));
+
+drop policy if exists "miembros crean aportes" on public.goal_contributions;
+create policy "miembros crean aportes" on public.goal_contributions
+  for insert with check (public.is_family_member(family_id));
+
+drop policy if exists "miembros borran aportes" on public.goal_contributions;
+create policy "miembros borran aportes" on public.goal_contributions
+  for delete using (public.is_family_member(family_id));
+
 -- ---------- Tarjetas de crédito ----------
 create table if not exists public.cards (
   id uuid primary key default gen_random_uuid(),
