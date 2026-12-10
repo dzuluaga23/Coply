@@ -11,6 +11,7 @@ import {
   PiggyBank,
   CreditCard,
   Landmark,
+  BarChart3,
 } from "lucide-react";
 import {
   Sidebar,
@@ -41,6 +42,7 @@ const items = [
   { title: "Bolsas", url: "/panel/bolsas", icon: PiggyBank },
   { title: "Tarjetas", url: "/panel/tarjetas", icon: CreditCard },
   { title: "Movimientos", url: "/panel/movimientos", icon: ListOrdered },
+  { title: "Reportes", url: "/panel/reportes", icon: BarChart3 },
   { title: "Semáforo DIAN", url: "/panel/dian", icon: Landmark },
   { title: "Mi familia", url: "/panel/familia", icon: UsersRound },
 ];
